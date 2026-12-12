@@ -256,35 +256,6 @@ async function loadProjects() {
                 article.classList.add("visible");
             }
 
-            if (!project.url) continue;
-
-            if (project.type === "youtube") {
-                const video = document.createElement("iframe");
-
-                video.src = project.url;
-                video.title = project.title;
-                video.loading = "lazy";
-                video.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-                video.allowFullscreen = true;
-                video.className = "youtube-video";
-
-                article.appendChild(video);
-                continue;
-            }
-
-            if (project.type === "video") {
-                const video = document.createElement("video");
-
-                video.src = project.url;
-                video.controls = true;
-                video.preload = "metadata";
-                video.playsInline = true;
-                video.className = "project-video";
-
-                article.appendChild(video);
-                continue;
-            }
-
             const viewer = document.createElement("div");
             viewer.className = "project-viewer";
 
