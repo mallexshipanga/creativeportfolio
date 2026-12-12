@@ -11,12 +11,6 @@
         "url": "projects/ECHOES.pdf"
     },
     {
-    "title": "ECONOMIC NEWS REPORT",
-    "description": "A news story I voiced and wrote for national television in 2026, garnering over 6,700 views online too.",
-    "url": "https://www.youtube.com/embed/PYSQQkP8cIY",
-    "type": "youtube"
-    },
-    {
         "title": "PLAYER ONE", 
         "description": "A playful self-portrait I captured, designed, and edited in 2026, using The Sims UI to highlight pop-culture nostalgia.",
         "url": "projects/PLAYER ONE.pdf"
@@ -25,5 +19,11 @@
         "title": "SUNFLOWERS",
         "description": "A creative, sunflower-themed photoshoot I captured and edited in 2026 for a fellow creative's teaser advertisement on social media.",
         "url": "projects/SUNFLOWERS.pdf"
+    },
+       {
+    "title": "TELEVISION NEWS REPORT",
+    "description": "A national television news report on major local economic innovations that I researched, wrote, and voiced in 2026, garnering over 6,700 views online.",
+    "url": "https://www.youtube.com/embed/PYSQQkP8cIY",
+    "type": "youtube"
     }
 ]
