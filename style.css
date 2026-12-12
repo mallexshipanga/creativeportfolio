@@ -1,10 +1,8 @@
-@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@100..900&display=swap');
+ @import url('https://fonts.googleapis.com/css2?family=Archivo:wght@100..900&display=swap');
 
 :root {
     --black: #080808;
     --white: #ffffff;
-    --grey: #a0a0a0;
-    --border: rgba(0, 0, 0, 0.18);
     --transition: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
@@ -23,7 +21,7 @@ html {
 body {
     width: 100%;
     padding: 0 5%;
-    background: var(--white);
+    background: #fff;
     color: var(--black);
     line-height: 1.7;
     overflow-x: hidden;
@@ -32,15 +30,6 @@ body {
 
 a, button {
     cursor: none;
-}
-
-#particle-background {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: -2;
-    pointer-events: none;
 }
 
 .cursor {
@@ -54,10 +43,7 @@ a, button {
     pointer-events: none;
     z-index: 9999;
     transform: translate(-50%, -50%);
-    transition:
-        width 0.3s ease,
-        height 0.3s ease,
-        background 0.3s ease;
+    transition: width 0.3s ease, height 0.3s ease, background 0.3s ease;
 }
 
 .cursor-follower {
@@ -74,8 +60,8 @@ a, button {
 }
 
 .cursor.active {
-    width: 48px;
-    height: 48px;
+    width: 42px;
+    height: 42px;
     background: rgba(0, 0, 0, 0.08);
 }
 
@@ -85,7 +71,7 @@ a, button {
     left: 0;
     width: 0%;
     height: 3px;
-    background: var(--black);
+    background: #000;
     z-index: 10000;
 }
 
@@ -97,7 +83,7 @@ header {
     align-items: center;
     gap: 12px;
     padding: 18px 0;
-    border-bottom: 1px solid var(--black);
+    border-bottom: 1px solid #000;
     z-index: 10;
 }
 
@@ -124,12 +110,11 @@ nav {
 
 nav a {
     position: relative;
-    color: var(--black);
+    color: #222;
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 1px;
     text-decoration: none;
-    transition: opacity 0.3s ease;
 }
 
 nav a::after {
@@ -139,7 +124,7 @@ nav a::after {
     bottom: -5px;
     width: 100%;
     height: 1px;
-    background: var(--black);
+    background: #000;
     transform: scaleX(0);
     transform-origin: right;
     transition: transform 0.4s var(--transition);
@@ -163,18 +148,15 @@ main {
     max-width: 900px;
     margin: 35px auto;
     padding: 55px;
-    border: 1px solid var(--black);
+    border: 1px solid #000;
     border-radius: 28px;
-    background: rgba(255, 255, 255, 0.92);
+    background: #fff;
     box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
     text-align: center;
-    transition:
-        transform 0.7s var(--transition),
-        box-shadow 0.7s var(--transition);
+    transition: transform 0.5s var(--transition), box-shadow 0.5s ease;
 }
 
 .hero {
-    position: relative;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -212,14 +194,14 @@ main {
 }
 
 .hero h1:hover span {
-    transform: translateY(-8px);
+    transform: translateY(-5px);
 }
 
 .divider {
     width: 65px;
     height: 2px;
     margin: 25px auto 0;
-    background: var(--black);
+    background: #222;
     animation: dividerReveal 1.2s 0.3s both;
 }
 
@@ -263,19 +245,16 @@ section h2:hover {
     width: 150px;
     height: 150px;
     margin: 0 auto 30px;
-    border: 1px solid var(--black);
+    border: 1px solid #000;
     border-radius: 18px;
     object-fit: cover;
-    transition:
-        transform 0.6s var(--transition),
-        border-radius 0.6s ease,
-        box-shadow 0.6s ease;
+    transition: transform 0.6s var(--transition), border-radius 0.6s ease, box-shadow 0.6s ease;
 }
 
 .profile-picture:hover {
-    transform: scale(1.12) rotate(-4deg);
-    border-radius: 35%;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    transform: scale(1.08) rotate(-3deg);
+    border-radius: 30%;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
 }
 
 #projects.card {
@@ -294,18 +273,16 @@ section h2:hover {
     max-width: 750px;
     margin: 0 auto 35px;
     padding: 25px 20px;
-    border: 1px solid var(--black);
+    border: 1px solid #000;
     border-radius: 20px;
     text-align: center;
     background: #fff;
-    transition:
-        transform 0.5s var(--transition),
-        box-shadow 0.5s ease;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
 }
 
 #projects > h2:hover {
-    transform: scale(1.03);
-    box-shadow: 10px 10px 0 var(--black);
+    transform: scale(1.02);
+    box-shadow: 6px 6px 0 #000;
 }
 
 .project-list {
@@ -329,43 +306,23 @@ section h2:hover {
     width: 100%;
     max-width: 750px;
     padding: 30px;
-    border: 1px solid var(--black);
+    border: 1px solid #000;
     border-radius: 22px;
     background: #fff;
-    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
     text-align: center;
-    transform-style: preserve-3d;
     transform: perspective(1200px) rotateX(var(--rotate-x)) rotateY(var(--rotate-y));
-    transition:
-        transform 0.5s var(--transition),
-        box-shadow 0.5s ease,
-        border-radius 0.5s ease;
-}
-
-.project-item::before {
-    content: "";
-    position: absolute;
-    inset: -1px;
-    border: 1px solid transparent;
-    border-radius: inherit;
-    pointer-events: none;
-    transition: border-color 0.4s ease;
+    transition: transform 0.45s var(--transition), box-shadow 0.45s ease;
+    -webkit-tap-highlight-color: transparent;
 }
 
 .project-item:hover {
     transform:
         perspective(1200px)
-        translateY(-18px)
-        scale(1.045)
+        translateY(-7px)
+        scale(1.015)
         rotateX(var(--rotate-x))
         rotateY(var(--rotate-y));
-    box-shadow: 18px 25px 45px rgba(0, 0, 0, 0.16);
-    border-radius: 28px;
-    z-index: 5;
-}
-
-.project-item:hover::before {
-    border-color: #000;
+    box-shadow: 8px 12px 24px rgba(0, 0, 0, 0.1);
 }
 
 .project-item h3 {
@@ -374,14 +331,11 @@ section h2:hover {
     font-weight: 800;
     letter-spacing: 1px;
     text-align: center;
-    transition:
-        transform 0.4s ease,
-        letter-spacing 0.4s ease;
+    transition: letter-spacing 0.4s ease;
 }
 
 .project-item:hover h3 {
-    transform: translateZ(25px);
-    letter-spacing: 3px;
+    letter-spacing: 2px;
 }
 
 .project-item p {
@@ -399,10 +353,7 @@ section h2:hover {
     align-items: center;
     width: 100%;
     overflow: hidden;
-    border: none;
-    border-radius: 0;
     background: #fff;
-    transform: translateZ(15px);
 }
 
 .project-canvas {
@@ -419,7 +370,7 @@ section h2:hover {
     gap: 30px;
     width: 100%;
     padding: 18px;
-    border-top: 1px solid var(--black);
+    border-top: 1px solid #000;
 }
 
 .slide-button {
@@ -429,22 +380,19 @@ section h2:hover {
     width: 42px;
     height: 42px;
     padding: 0;
-    border: 1px solid var(--black);
+    border: 1px solid #000;
     border-radius: 50%;
     background: #fff;
     color: #000;
     font-size: 22px;
     cursor: none;
-    transition:
-        background 0.3s ease,
-        color 0.3s ease,
-        transform 0.3s var(--transition);
+    transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
 }
 
 .slide-button:hover:not(:disabled) {
     background: #000;
     color: #fff;
-    transform: scale(1.2);
+    transform: scale(1.1);
 }
 
 .slide-button:disabled {
@@ -452,12 +400,14 @@ section h2:hover {
     cursor: not-allowed;
 }
 
+.project-item.bounce {
+    animation: gentleBounce 0.45s ease;
+}
+
 .reveal {
     opacity: 0;
-    transform: translateY(65px);
-    transition:
-        opacity 0.9s var(--transition),
-        transform 0.9s var(--transition);
+    transform: translateY(45px);
+    transition: opacity 0.8s ease, transform 0.8s var(--transition);
 }
 
 .reveal.visible {
@@ -465,21 +415,19 @@ section h2:hover {
     transform: translateY(0);
 }
 
-.project-item.reveal.visible {
-    transform:
-        perspective(1200px)
-        translateY(0)
-        rotateX(var(--rotate-x))
-        rotateY(var(--rotate-y));
-}
-
-.project-item.reveal.visible:hover {
-    transform:
-        perspective(1200px)
-        translateY(-18px)
-        scale(1.045)
-        rotateX(var(--rotate-x))
-        rotateY(var(--rotate-y));
+@keyframes gentleBounce {
+    0% {
+        transform: translateY(0) scale(1);
+    }
+    35% {
+        transform: translateY(-5px) scale(1.008);
+    }
+    65% {
+        transform: translateY(1px) scale(0.998);
+    }
+    100% {
+        transform: translateY(0) scale(1);
+    }
 }
 
 @keyframes heroReveal {
@@ -608,8 +556,7 @@ section h2:hover {
     }
 
     .project-item:hover {
-        transform: translateY(-8px) scale(1.015);
-        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+        transform: translateY(-4px) scale(1.005);
     }
 
     .project-item h3 {
