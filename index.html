@@ -110,67 +110,191 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
     
-    <script>
-        async function loadProjects() {
-            const projectList = document.getElementById("project-list");
 
-            try {
-                const response = await fetch("projects.json");
+<script>
+    async function loadProjects() {
+        const projectList = document.getElementById("project-list");
 
-                if (!response.ok) {
-                    throw new Error("Unable to load projects.");
-                }
+        if (!projectList) return;
 
-                const projects = await response.json();
+        projectList.innerHTML = "";
 
-                projects.sort((a, b) =>
-                    a.title.localeCompare(b.title, undefined, {
-                        sensitivity: "base"
-                    })
-                );
-
-                projectList.innerHTML = "";
-
-                if (projects.length === 0) {
-                    projectList.textContent = "Creative projects will be added here.";
-                    return;
-                }
-
-                projects.forEach(project => {
-                    const article = document.createElement("article");
-                    article.className = "project-item";
-
-                    const title = document.createElement("h3");
-                    title.textContent = project.title;
-
-                    article.appendChild(title);
-
-                    if (project.description) {
-                        const description = document.createElement("p");
-                        description.textContent = project.description;
-                        article.appendChild(description);
-                    }
-
-                    if (project.url) {
-                        const viewer = document.createElement("iframe");
-                        viewer.className = "project-viewer";
-                        viewer.src = project.url;
-                        viewer.title = project.title + " PDF preview";
-                        viewer.loading = "lazy";
-
-                        article.appendChild(viewer);
-                    }
-
-                    projectList.appendChild(article);
-                });
-
-            } catch (error) {
-                projectList.textContent = "Projects could not be loaded.";
-            }
+        if (!window.pdfjsLib) {
+            projectList.textContent = "PDF viewer could not be loaded.";
+            return;
         }
 
-        loadProjects();
-    </script>
+        pdfjsLib.GlobalWorkerOptions.workerSrc =
+            "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+        try {
+            const response = await fetch("projects.json");
+
+            if (!response.ok) {
+                throw new Error("Unable to load projects.");
+            }
+
+            const projects = await response.json();
+
+            projects.sort((a, b) =>
+                a.title.localeCompare(b.title, undefined, {
+                    sensitivity: "base"
+                })
+            );
+
+            for (const project of projects) {
+                const article = document.createElement("article");
+                article.className = "project-item";
+
+                const title = document.createElement("h3");
+                title.textContent = project.title;
+                article.appendChild(title);
+
+                if (project.description) {
+                    const description = document.createElement("p");
+                    description.textContent = project.description;
+                    article.appendChild(description);
+                }
+
+                if (!project.url) {
+                    projectList.appendChild(article);
+                    continue;
+                }
+
+                const viewer = document.createElement("div");
+                viewer.className = "project-viewer";
+
+                const canvas = document.createElement("canvas");
+                canvas.className = "project-canvas";
+
+                const controls = document.createElement("div");
+                controls.className = "slide-controls";
+
+                const previous = document.createElement("button");
+                previous.type = "button";
+                previous.className = "slide-button";
+                previous.textContent = "<";
+                previous.disabled = true;
+
+                const next = document.createElement("button");
+                next.type = "button";
+                next.className = "slide-button";
+                next.textContent = ">";
+                next.disabled = true;
+
+                controls.appendChild(previous);
+                controls.appendChild(next);
+
+                viewer.appendChild(canvas);
+                viewer.appendChild(controls);
+
+                article.appendChild(viewer);
+                projectList.appendChild(article);
+
+                let pdf;
+                let currentPage = 1;
+                let rendering = false;
+
+                async function renderPage(pageNumber) {
+                    if (!pdf || rendering) return;
+
+                    rendering = true;
+                    previous.disabled = true;
+                    next.disabled = true;
+
+                    try {
+                        const page = await pdf.getPage(pageNumber);
+
+                        const originalViewport = page.getViewport({
+                            scale: 1
+                        });
+
+                        const availableWidth = Math.max(
+                            100,
+                            viewer.clientWidth - 2
+                        );
+
+                        const scale =
+                            availableWidth / originalViewport.width;
+
+                        const viewport = page.getViewport({
+                            scale: scale
+                        });
+
+                        const pixelRatio = window.devicePixelRatio || 1;
+                        const context = canvas.getContext("2d");
+
+                        canvas.width = Math.round(
+                            viewport.width * pixelRatio
+                        );
+
+                        canvas.height = Math.round(
+                            viewport.height * pixelRatio
+                        );
+
+                        canvas.style.width = "100%";
+                        canvas.style.height = "auto";
+                        canvas.style.display = "block";
+
+                        await page.render({
+                            canvasContext: context,
+                            viewport: viewport,
+                            transform: [
+                                pixelRatio,
+                                0,
+                                0,
+                                pixelRatio,
+                                0,
+                                0
+                            ]
+                        }).promise;
+
+                        currentPage = pageNumber;
+
+                    } catch (error) {
+                        console.error("PDF page could not be displayed:", error);
+                    } finally {
+                        rendering = false;
+                        previous.disabled = currentPage <= 1;
+                        next.disabled =
+                            !pdf || currentPage >= pdf.numPages;
+                    }
+                }
+
+                previous.addEventListener("click", () => {
+                    if (currentPage > 1 && !rendering) {
+                        renderPage(currentPage - 1);
+                    }
+                });
+
+                next.addEventListener("click", () => {
+                    if (pdf && currentPage < pdf.numPages && !rendering) {
+                        renderPage(currentPage + 1);
+                    }
+                });
+
+                try {
+                    pdf = await pdfjsLib.getDocument({
+                        url: project.url
+                    }).promise;
+
+                    await renderPage(1);
+
+                } catch (error) {
+                    console.error("PDF could not be loaded:", project.url, error);
+                    previous.disabled = true;
+                    next.disabled = true;
+                }
+            }
+
+        } catch (error) {
+            console.error(error);
+            projectList.textContent = "Projects could not be loaded.";
+        }
+    }
+
+    loadProjects();
+</script>
 
 </body>
 </html>
