@@ -1,3 +1,4 @@
+
 let projectsLoading = false;
 let projectsLoaded = false;
 
@@ -127,7 +128,6 @@ function initialiseExperience() {
         const card = event.target.closest(".project-item");
 
         if (!card || reducedMotion) return;
-
         if (card.classList.contains("bounce")) return;
 
         card.classList.add("bounce");
@@ -217,6 +217,22 @@ async function loadProjects() {
 
             if (!project.url) {
                 projectList.appendChild(article);
+                continue;
+            }
+
+            if (project.type === "youtube") {
+                const video = document.createElement("iframe");
+
+                video.src = project.url;
+                video.title = project.title;
+                video.loading = "lazy";
+                video.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+                video.allowFullscreen = true;
+                video.className = "youtube-video";
+
+                article.appendChild(video);
+                projectList.appendChild(article);
+
                 continue;
             }
 
@@ -319,11 +335,13 @@ async function loadProjects() {
 
                 } catch (error) {
                     canvas.style.display = "none";
+
                     console.error(
                         "Unable to render PDF page:",
                         project.title,
                         error
                     );
+
                 } finally {
                     rendering = false;
 
@@ -376,6 +394,29 @@ async function loadProjects() {
                 );
             }
         }
+
+        const projectCards = projectList.querySelectorAll(".project-item");
+
+        projectCards.forEach(card => {
+            card.classList.add("reveal");
+
+            if (reducedMotion) {
+                card.classList.add("visible");
+            } else {
+                const observer = new IntersectionObserver(entries => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add("visible");
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, {
+                    threshold: 0.12
+                });
+
+                observer.observe(card);
+            }
+        });
 
         projectsLoaded = true;
 
