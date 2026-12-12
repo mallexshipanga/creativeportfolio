@@ -1,4 +1,5 @@
- @import url('https://fonts.googleapis.com/css2?family=Archivo:wght@100..900&display=swap');
+
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@100..900&display=swap');
 
 :root {
     --black: #080808;
@@ -11,10 +12,6 @@
     margin: 0;
     padding: 0;
     font-family: "Archivo", sans-serif;
-}
-
-body {
-    text-align: justify;
 }
 
 html {
@@ -30,8 +27,8 @@ body {
     line-height: 1.7;
     overflow-x: hidden;
     cursor: none;
+    text-align: justify;
 }
-
 
 a, button {
     cursor: none;
@@ -321,12 +318,7 @@ section h2:hover {
 }
 
 .project-item:hover {
-    transform:
-        perspective(1200px)
-        translateY(-7px)
-        scale(1.015)
-        rotateX(var(--rotate-x))
-        rotateY(var(--rotate-y));
+    transform: perspective(1200px) translateY(-7px) scale(1.015) rotateX(var(--rotate-x)) rotateY(var(--rotate-y));
     box-shadow: 8px 12px 24px rgba(0, 0, 0, 0.1);
 }
 
@@ -366,6 +358,15 @@ section h2:hover {
     width: 100%;
     max-width: 100%;
     height: auto;
+}
+
+.youtube-video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: none;
+    border-radius: 8px;
+    margin-top: 15px;
 }
 
 .slide-controls {
@@ -411,13 +412,11 @@ section h2:hover {
 
 .reveal {
     opacity: 0;
-    transform: translateY(45px);
-    transition: opacity 0.8s ease, transform 0.8s var(--transition);
+    transition: opacity 0.8s ease;
 }
 
 .reveal.visible {
     opacity: 1;
-    transform: translateY(0);
 }
 
 @keyframes gentleBounce {
@@ -635,16 +634,6 @@ section h2:hover {
 
     .reveal {
         opacity: 1;
-        transform: none;
     }
- 
-.youtube-video {
-    display: block;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    border: none;
-    border-radius: 8px;
-    margin-top: 15px;
 }
 
-}
