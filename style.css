@@ -1,4 +1,3 @@
-
 * {
     margin: 0;
     padding: 0;
@@ -6,7 +5,7 @@
 }
 
 :root {
-    --background: #F8F7F3;
+    --background: #FEFEFA;
     --card-background: #FFFFFF;
     --text: #111111;
     --accent: #000000;
@@ -30,7 +29,7 @@ header {
 }
 
 .logo {
-    font-size: 1.4rem;
+    font-size: 1.2rem;
     font-weight: bold;
     letter-spacing: 1px;
 }
@@ -38,7 +37,7 @@ header {
 nav a {
     text-decoration: none;
     color: var(--text);
-    font-size: 0.85rem;
+    font-size: 0.8rem;
     margin-left: 28px;
     transition: opacity 0.3s ease;
 }
@@ -57,54 +56,58 @@ main {
     background: var(--card-background);
     border: 1px solid var(--line);
     border-radius: 18px;
-    padding: 75px 9%;
+    padding: 65px 9%;
     margin-bottom: 30px;
 }
 
 .hero {
-    min-height: 55vh;
+    min-height: 45vh;
     display: flex;
     flex-direction: column;
     justify-content: center;
+    align-items: center;
+    text-align: center;
 }
 
 .eyebrow {
     color: var(--accent);
     text-transform: uppercase;
     letter-spacing: 3px;
-    font-size: 0.75rem;
+    font-size: 0.7rem;
     font-weight: bold;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
 }
 
 h1 {
-    font-size: clamp(3.5rem, 9vw, 7.5rem);
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
     font-weight: bold;
-    line-height: 1.05;
-    max-width: 850px;
-    margin-bottom: 25px;
+    line-height: 1.15;
+    margin-bottom: 20px;
+    text-align: center;
 }
 
 .divider {
-    width: 65px;
+    width: 55px;
     height: 3px;
     background: var(--accent);
-    margin: 25px 0;
+    margin: 20px auto;
 }
 
 h2 {
-    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-size: clamp(1.6rem, 3.5vw, 2.5rem);
     font-weight: bold;
-    line-height: 1.2;
+    line-height: 1.3;
+    text-align: center;
     margin-bottom: 30px;
 }
 
 .content {
     max-width: 780px;
+    margin: 0 auto;
 }
 
 .content p {
-    font-size: 1.05rem;
+    font-size: 1rem;
     font-weight: normal;
     color: #444444;
     margin-bottom: 20px;
@@ -116,12 +119,12 @@ h2 {
 }
 
 .profile-picture {
-    width: 110px;
-    height: 110px;
+    width: 120px;
+    height: 120px;
     object-fit: cover;
-    border-radius: 50%;
+    border-radius: 16px;
     display: block;
-    margin-bottom: 25px;
+    margin: 0 auto 25px;
     border: 1px solid var(--line);
 }
 
@@ -138,19 +141,20 @@ h2 {
 }
 
 .project-item h3 {
-    font-size: 1.25rem;
+    font-size: 1.1rem;
+    text-align: center;
     margin-bottom: 10px;
 }
 
 .project-item p {
     color: var(--muted);
-    font-size: 0.95rem;
+    font-size: 0.9rem;
     margin-bottom: 15px;
 }
 
 .project-item a {
     color: var(--text);
-    font-size: 0.9rem;
+    font-size: 0.85rem;
     font-weight: bold;
     text-decoration: underline;
     text-underline-offset: 4px;
@@ -175,17 +179,17 @@ h2 {
     }
 
     .card {
-        padding: 50px 8%;
+        padding: 45px 8%;
         border-radius: 14px;
         margin-bottom: 20px;
     }
 
     .hero {
-        min-height: 45vh;
+        min-height: 40vh;
     }
 
     h1 {
-        font-size: clamp(3rem, 13vw, 5rem);
+        font-size: clamp(2.2rem, 10vw, 3.5rem);
     }
 
     .project-list {
