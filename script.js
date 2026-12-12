@@ -1,8 +1,9 @@
-pdfjsLib.GlobalWorkerOptions.workerSrc =
-    "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-
 async function loadProjects() {
     const projectList = document.getElementById("project-list");
+
+    if (!projectList) return;
+
+    projectList.innerHTML = "";
 
     try {
         const response = await fetch("projects.json");
@@ -19,13 +20,6 @@ async function loadProjects() {
             })
         );
 
-        projectList.innerHTML = "";
-
-        if (projects.length === 0) {
-            projectList.textContent = "Creative projects will be added here.";
-            return;
-        }
-
         for (const project of projects) {
             const article = document.createElement("article");
             article.className = "project-item";
@@ -40,139 +34,152 @@ async function loadProjects() {
                 article.appendChild(description);
             }
 
-            if (project.url) {
-                const viewer = document.createElement("div");
-                viewer.className = "project-viewer";
-
-                const canvas = document.createElement("canvas");
-                canvas.className = "project-canvas";
-
-                const controls = document.createElement("div");
-                controls.className = "slide-controls";
-
-                const previous = document.createElement("button");
-                previous.className = "slide-button";
-                previous.type = "button";
-                previous.textContent = "<";
-                previous.disabled = true;
-
-                const pageNumber = document.createElement("span");
-                pageNumber.className = "page-number";
-                pageNumber.textContent = "Loading...";
-
-                const next = document.createElement("button");
-                next.className = "slide-button";
-                next.type = "button";
-                next.textContent = ">";
-                next.disabled = true;
-
-                controls.append(previous, pageNumber, next);
-                viewer.append(canvas, controls);
-                article.appendChild(viewer);
+            if (!project.url) {
                 projectList.appendChild(article);
+                continue;
+            }
 
-                let pdf;
-                let currentPage = 1;
-                let rendering = false;
+            const viewer = document.createElement("div");
+            viewer.className = "project-viewer";
 
-                async function renderPage(page) {
-                    if (!pdf || rendering) return;
+            const canvas = document.createElement("canvas");
+            canvas.className = "project-canvas";
 
-                    rendering = true;
+            const controls = document.createElement("div");
+            controls.className = "slide-controls";
 
-                    try {
-                        const pdfPage = await pdf.getPage(page);
+            const previous = document.createElement("button");
+            previous.type = "button";
+            previous.className = "slide-button";
+            previous.textContent = "<";
+            previous.disabled = true;
 
-                        const baseViewport = pdfPage.getViewport({
-                            scale: 1
-                        });
+            const next = document.createElement("button");
+            next.type = "button";
+            next.className = "slide-button";
+            next.textContent = ">";
+            next.disabled = true;
 
-                        const availableWidth =
-                            viewer.clientWidth - 2;
+            controls.appendChild(previous);
+            controls.appendChild(next);
 
-                        const scale =
-                            availableWidth / baseViewport.width;
+            viewer.appendChild(canvas);
+            viewer.appendChild(controls);
 
-                        const viewport = pdfPage.getViewport({
-                            scale: scale
-                        });
+            article.appendChild(viewer);
+            projectList.appendChild(article);
 
-                        const pixelRatio =
-                            window.devicePixelRatio || 1;
+            let pdf = null;
+            let currentPage = 1;
+            let rendering = false;
+            let pendingPage = null;
 
-                        const context = canvas.getContext("2d");
+            async function renderPage(page) {
+                if (!pdf) return;
 
-                        canvas.width = Math.round(
-                            viewport.width * pixelRatio
-                        );
-
-                        canvas.height = Math.round(
-                            viewport.height * pixelRatio
-                        );
-
-                        canvas.style.width =
-                            viewport.width + "px";
-
-                        canvas.style.height =
-                            viewport.height + "px";
-
-                        await pdfPage.render({
-                            canvasContext: context,
-                            viewport: viewport,
-                            transform: [
-                                pixelRatio,
-                                0,
-                                0,
-                                pixelRatio,
-                                0,
-                                0
-                            ]
-                        }).promise;
-
-                        pageNumber.textContent =
-                            currentPage + " / " + pdf.numPages;
-
-                        previous.disabled = currentPage === 1;
-                        next.disabled =
-                            currentPage === pdf.numPages;
-
-                    } catch (error) {
-                        pageNumber.textContent =
-                            "Page unavailable";
-                    } finally {
-                        rendering = false;
-                    }
+                if (rendering) {
+                    pendingPage = page;
+                    return;
                 }
 
-                previous.addEventListener("click", async () => {
-                    if (currentPage > 1 && !rendering) {
-                        currentPage--;
-                        await renderPage(currentPage);
-                    }
-                });
-
-                next.addEventListener("click", async () => {
-                    if (pdf && currentPage < pdf.numPages && !rendering) {
-                        currentPage++;
-                        await renderPage(currentPage);
-                    }
-                });
+                rendering = true;
+                previous.disabled = true;
+                next.disabled = true;
 
                 try {
-                    pdf = await pdfjsLib.getDocument(
-                        project.url
-                    ).promise;
+                    const pdfPage = await pdf.getPage(page);
 
-                    await renderPage(currentPage);
+                    const originalViewport = pdfPage.getViewport({
+                        scale: 1
+                    });
+
+                    const availableWidth = Math.max(
+                        100,
+                        viewer.clientWidth - 2
+                    );
+
+                    const scale =
+                        availableWidth / originalViewport.width;
+
+                    const viewport = pdfPage.getViewport({
+                        scale: scale
+                    });
+
+                    const pixelRatio = window.devicePixelRatio || 1;
+                    const context = canvas.getContext("2d");
+
+                    canvas.width = Math.round(
+                        viewport.width * pixelRatio
+                    );
+
+                    canvas.height = Math.round(
+                        viewport.height * pixelRatio
+                    );
+
+                    canvas.style.width = "100%";
+                    canvas.style.height = "auto";
+
+                    await pdfPage.render({
+                        canvasContext: context,
+                        viewport: viewport,
+                        transform: [
+                            pixelRatio,
+                            0,
+                            0,
+                            pixelRatio,
+                            0,
+                            0
+                        ]
+                    }).promise;
+
+                    currentPage = page;
 
                 } catch (error) {
-                    pageNumber.textContent =
-                        "PDF could not be loaded";
+                    canvas.style.display = "none";
+                } finally {
+                    rendering = false;
+
+                    previous.disabled = currentPage <= 1;
+                    next.disabled = !pdf ||
+                        currentPage >= pdf.numPages;
+
+                    if (pendingPage !== null) {
+                        const nextPage = pendingPage;
+                        pendingPage = null;
+                        await renderPage(nextPage);
+                    }
                 }
             }
 
-            if (!project.url) {
-                projectList.appendChild(article);
+            previous.addEventListener("click", () => {
+                if (currentPage > 1 && !rendering) {
+                    renderPage(currentPage - 1);
+                }
+            });
+
+            next.addEventListener("click", () => {
+                if (pdf && currentPage < pdf.numPages && !rendering) {
+                    renderPage(currentPage + 1);
+                }
+            });
+
+            if (!window.pdfjsLib) {
+                article.textContent =
+                    project.title + " — PDF viewer library unavailable.";
+                continue;
+            }
+
+            try {
+                pdf = await pdfjsLib.getDocument({
+                    url: project.url
+                }).promise;
+
+                await renderPage(1);
+
+            } catch (error) {
+                canvas.style.display = "none";
+                previous.disabled = true;
+                next.disabled = true;
             }
         }
 
@@ -182,6 +189,10 @@ async function loadProjects() {
     }
 }
 
-loadProjects();
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", loadProjects);
+} else {
+    loadProjects();
+}
 
 
