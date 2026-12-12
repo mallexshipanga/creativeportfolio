@@ -150,6 +150,7 @@ section h2 {
     text-align: left;
 }
 
+
 .project-list {
     display: flex;
     flex-direction: column;
@@ -193,10 +194,10 @@ section h2 {
 }
 
 .project-viewer {
-    width: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
+    width: 100%;
     overflow: hidden;
     border: 1px solid #000000;
     border-radius: 12px;
@@ -205,7 +206,7 @@ section h2 {
 
 .project-canvas {
     display: block;
-    width: auto;
+    width: 100%;
     max-width: 100%;
     height: auto;
 }
@@ -221,8 +222,12 @@ section h2 {
 }
 
 .slide-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
     width: 42px;
     height: 42px;
+    padding: 0;
     border: 1px solid #000000;
     border-radius: 50%;
     background: #ffffff;
@@ -242,59 +247,22 @@ section h2 {
     cursor: not-allowed;
 }
 
-.page-number {
-    font-size: 14px;
-    font-weight: 600;
-    min-width: 65px;
-    text-align: center;
-}
-
-.loading-message {
-    text-align: center;
-    color: #777777;
-}
-
 @media (max-width: 700px) {
-    body {
-        padding: 0 5%;
-    }
-
-    header {
-        padding: 25px 0;
-    }
-
-    nav {
-        gap: 18px;
-    }
-
-    nav a {
-        font-size: 11px;
-    }
-
-    .card {
-        padding: 35px 30px;
-        margin: 30px auto;
-        border-radius: 22px;
-    }
-
-    .hero {
-        padding: 55px 30px 75px;
-        margin-top: 30px;
-        min-height: 400px;
-    }
-
-    .hero h1 {
-        font-size: clamp(42px, 13vw, 56px);
-    }
-
-    section h2 {
-        font-size: clamp(30px, 10vw, 38px);
-        margin-bottom: 30px;
+    .project-list {
+        gap: 30px;
     }
 
     .project-item {
         padding: 25px 20px;
         border-radius: 22px;
+    }
+
+    .project-item h3 {
+        font-size: 17px;
+    }
+
+    .project-item p {
+        margin-bottom: 25px;
     }
 
     .slide-controls {
@@ -304,24 +272,17 @@ section h2 {
 }
 
 @media (max-width: 400px) {
-    .logo {
-        font-size: 18px;
-    }
-
-    .card {
-        padding: 30px 25px;
-    }
-
-    .hero {
-        padding: 50px 25px 65px;
-    }
-
-    .hero h1 {
-        font-size: 42px;
-    }
-
     .project-item {
         padding: 15px;
+    }
+
+    .slide-controls {
+        gap: 20px;
+    }
+
+    .slide-button {
+        width: 38px;
+        height: 38px;
     }
 }
 
