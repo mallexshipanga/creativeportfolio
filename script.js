@@ -190,13 +190,17 @@ async function loadProjects() {
         const response = await fetch("projects.json");
 
         if (!response.ok) {
-            throw new Error("Unable to load projects.");
+            throw new Error("Unable to load projects: " + response.status);
         }
 
         const projects = await response.json();
 
+        if (!Array.isArray(projects)) {
+            throw new Error("Projects data must be an array.");
+        }
+
         projects.sort((a, b) =>
-            a.title.localeCompare(b.title, undefined, {
+            (a.title || "").localeCompare(b.title || "", undefined, {
                 sensitivity: "base"
             })
         );
@@ -227,7 +231,7 @@ async function loadProjects() {
             });
 
         for (const project of projects) {
-            if (addedProjects.has(project.title)) continue;
+            if (!project.title || addedProjects.has(project.title)) continue;
 
             addedProjects.add(project.title);
 
@@ -268,7 +272,6 @@ async function loadProjects() {
                 continue;
             }
 
-            
             if (project.type === "video") {
                 const video = document.createElement("video");
 
@@ -281,11 +284,6 @@ async function loadProjects() {
                 article.appendChild(video);
                 continue;
             }
-
-            const viewer = document.createElement("div");
-
-
-            {
 
             const viewer = document.createElement("div");
             viewer.className = "project-viewer";
@@ -452,10 +450,10 @@ async function loadProjects() {
 
         projectsLoaded = true;
 
-} catch (error) {
-    console.error("Project loading error:", error);
+    } catch (error) {
+        console.error("Project loading error:", error);
 
-} finally {
+    } finally {
         projectsLoading = false;
     }
 }
