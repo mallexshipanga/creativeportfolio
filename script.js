@@ -83,21 +83,44 @@ async function loadProjects() {
 
                     try {
                         const pdfPage = await pdf.getPage(page);
-                        const baseViewport = pdfPage.getViewport({ scale: 1 });
-                        const scale = viewer.clientWidth / baseViewport.width;
-                        const viewport = pdfPage.getViewport({ scale });
+                        const baseViewport = pdfPage.getViewport({
+                            scale: 1
+                        });
+
+                        const scale = Math.min(
+                            viewer.clientWidth / baseViewport.width,
+                            2
+                        );
+
+                        const viewport = pdfPage.getViewport({
+                            scale
+                        });
+
                         const pixelRatio = window.devicePixelRatio || 1;
                         const context = canvas.getContext("2d");
 
-                        canvas.width = viewport.width * pixelRatio;
-                        canvas.height = viewport.height * pixelRatio;
-                        canvas.style.width = viewport.width + "px";
-                        canvas.style.height = viewport.height + "px";
+                        canvas.width = Math.floor(
+                            viewport.width * pixelRatio
+                        );
+
+                        canvas.height = Math.floor(
+                            viewport.height * pixelRatio
+                        );
+
+                        canvas.style.width = "100%";
+                        canvas.style.height = "auto";
 
                         await pdfPage.render({
                             canvasContext: context,
                             viewport: viewport,
-                            transform: [pixelRatio, 0, 0, pixelRatio, 0, 0]
+                            transform: [
+                                pixelRatio,
+                                0,
+                                0,
+                                pixelRatio,
+                                0,
+                                0
+                            ]
                         }).promise;
 
                         pageNumber.textContent =
@@ -133,9 +156,12 @@ async function loadProjects() {
                         await renderPage(currentPage);
                     })
                     .catch(() => {
-                        pageNumber.textContent = "PDF could not be loaded";
+                        pageNumber.textContent =
+                            "PDF could not be loaded";
                     });
             }
+
+            projectList.appendChild(article);
         });
 
     } catch (error) {
@@ -144,3 +170,4 @@ async function loadProjects() {
 }
 
 loadProjects();
+
