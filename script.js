@@ -1,3 +1,36 @@
+            </p>
+
+                <p>
+                    I have an academic background in Media Studies
+                    and professional experience across broadcast media,
+                    digital media, and retail sales. So, I'm all about 
+                    creative communication and multimedia production.
+                </p>
+
+            </div>
+
+        </section>
+
+        <section id="projects" class="card">
+
+            <h2>CREATIVE PROJECTS:</h2>
+
+            <div id="project-list" class="project-list">
+                <p>Loading projects...</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
+
+js:
+
 
 let projectsLoading = false;
 let projectsLoaded = false;
@@ -281,15 +314,6 @@ async function loadProjects() {
             viewer.append(canvas, controls);
             article.appendChild(viewer);
 
-            const expandBtn = document.createElement("a");
-            expandBtn.href = project.url;
-            expandBtn.target = "_blank";
-            expandBtn.rel = "noopener";
-            expandBtn.className = "slide-button expand-link";
-            expandBtn.textContent = "↗";
-            expandBtn.title = "Open full PDF";
-            controls.append(expandBtn);
-
             if (!window.pdfjsLib) {
                 canvas.style.display = "none";
                 article.append("PDF viewer library unavailable.");
@@ -402,23 +426,6 @@ async function loadProjects() {
                 }
             });
 
-            let touchStartX = 0;
-
-            canvas.addEventListener("touchstart", e => {
-                touchStartX = e.changedTouches[0].screenX;
-            }, { passive: true });
-
-            canvas.addEventListener("touchend", e => {
-                const diff = touchStartX - e.changedTouches[0].screenX;
-                if (Math.abs(diff) > 40 && !rendering) {
-                    if (diff > 0 && pdf && currentPage < pdf.numPages) {
-                        renderPage(currentPage + 1);
-                    } else if (diff < 0 && currentPage > 1) {
-                        renderPage(currentPage - 1);
-                    }
-                }
-            }, { passive: true });
-            
             const pdfTask = (async () => {
                 try {
                     pdf = await pdfjsLib.getDocument({
@@ -467,4 +474,3 @@ if (document.readyState === "loading") {
 } else {
     startPortfolio();
 }
-
