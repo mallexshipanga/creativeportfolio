@@ -281,6 +281,15 @@ async function loadProjects() {
             viewer.append(canvas, controls);
             article.appendChild(viewer);
 
+            const expandBtn = document.createElement("a");
+            expandBtn.href = project.url;
+            expandBtn.target = "_blank";
+            expandBtn.rel = "noopener";
+            expandBtn.className = "slide-button expand-link";
+            expandBtn.textContent = "↗";
+            expandBtn.title = "Open full PDF";
+            controls.append(expandBtn);
+
             if (!window.pdfjsLib) {
                 canvas.style.display = "none";
                 article.append("PDF viewer library unavailable.");
