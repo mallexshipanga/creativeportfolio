@@ -1,11 +1,9 @@
-* {
-    font-family: "Archivo", sans-serif;
-} 
 
-{
+* {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
+    font-family: "Archivo", sans-serif;
 }
 
 html {
@@ -17,15 +15,16 @@ body {
     padding: 0 5%;
     background: #ffffff;
     color: #222222;
-    font-family: Arial, Helvetica, sans-serif;
     line-height: 1.7;
 }
 
 header {
     display: flex;
-    justify-content: space-between;
+    flex-direction: column;
+    justify-content: center;
     align-items: center;
-    padding: 30px 0;
+    gap: 12px;
+    padding: 18px 0;
     border-bottom: 1px solid #000000;
 }
 
@@ -34,12 +33,15 @@ header {
     font-weight: 800;
     letter-spacing: 2px;
     white-space: nowrap;
+    text-align: center;
 }
 
 nav {
     display: flex;
+    justify-content: center;
     align-items: center;
-    gap: 30px;
+    flex-wrap: wrap;
+    gap: 18px;
 }
 
 nav a {
@@ -64,7 +66,7 @@ main {
 .card {
     width: 100%;
     max-width: 900px;
-    margin: 45px auto;
+    margin: 35px auto;
     padding: 55px;
     border: 1px solid #000000;
     border-radius: 28px;
@@ -78,8 +80,9 @@ main {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    min-height: 450px;
-    padding: 70px 40px;
+    min-height: auto;
+    padding: 45px 30px;
+    text-align: center;
 }
 
 .eyebrow {
@@ -88,20 +91,23 @@ main {
     font-weight: 700;
     letter-spacing: 2px;
     text-transform: uppercase;
+    text-align: center;
 }
 
 .hero h1 {
     max-width: 700px;
+    margin: 0 auto;
     font-size: clamp(48px, 8vw, 90px);
     font-weight: 900;
     line-height: 1.05;
     letter-spacing: -3px;
+    text-align: center;
 }
 
 .divider {
     width: 65px;
     height: 2px;
-    margin-top: 30px;
+    margin: 25px auto 0;
     background: #222222;
 }
 
@@ -111,6 +117,7 @@ section h2 {
     font-weight: 800;
     line-height: 1.2;
     letter-spacing: 1px;
+    text-align: center;
 }
 
 .content {
@@ -147,8 +154,8 @@ section h2 {
 #projects.card {
     width: 100%;
     max-width: 900px;
-    margin: 45px auto;
-    padding: 35px 0;
+    margin: 35px auto;
+    padding: 25px 0;
     border: none;
     border-radius: 0;
     background: transparent;
@@ -185,7 +192,7 @@ section h2 {
     border-radius: 22px;
     background: #ffffff;
     box-shadow: none;
-    text-align: justify;
+    text-align: center;
 }
 
 .project-item h3 {
@@ -265,9 +272,8 @@ section h2 {
     }
 
     header {
-        flex-direction: column;
-        gap: 18px;
-        padding: 25px 0;
+        gap: 10px;
+        padding: 15px 0;
     }
 
     .logo {
@@ -275,9 +281,7 @@ section h2 {
     }
 
     nav {
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 18px;
+        gap: 12px;
     }
 
     nav a {
@@ -291,12 +295,12 @@ section h2 {
     }
 
     .hero {
-        min-height: 350px;
-        padding: 55px 30px 65px;
+        min-height: auto;
+        padding: 40px 25px;
     }
 
     .hero h1 {
-        font-size: clamp(42px, 13vw, 56px);
+        font-size: clamp(42px, 11vw, 56px);
         letter-spacing: -1px;
     }
 
@@ -322,7 +326,7 @@ section h2 {
 
     #projects.card {
         margin: 30px auto;
-        padding: 25px 0;
+        padding: 20px 0;
     }
 
     #projects > h2 {
@@ -364,7 +368,7 @@ section h2 {
     }
 
     nav {
-        gap: 12px;
+        gap: 10px;
     }
 
     nav a {
@@ -376,8 +380,8 @@ section h2 {
     }
 
     .hero {
-        min-height: 300px;
-        padding: 45px 25px 55px;
+        min-height: auto;
+        padding: 35px 20px;
     }
 
     .hero h1 {
