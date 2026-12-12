@@ -269,18 +269,20 @@ async function loadProjects() {
             }
 
             
-if (project.type === "video") {
-    const video = document.createElement("video");
+            if (project.type === "video") {
+                const video = document.createElement("video");
 
-    video.src = project.url;
-    video.controls = true;
-    video.preload = "metadata";
-    video.playsInline = true;
-    video.className = "project-video";
+                video.src = project.url;
+                video.controls = true;
+                video.preload = "metadata";
+                video.playsInline = true;
+                video.className = "project-video";
 
-    article.appendChild(video);
-    continue;
-}
+                article.appendChild(video);
+                continue;
+            }
+
+            const viewer = document.createElement("div");
 
 
             {
