@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -12,25 +13,26 @@
 <body>
 
     <header>
-        <div class="logo">CREATIVE PORTFOLIO.</div>
+        <div class="logo">CREATIVE PORTFOLIO:</div>
 
         <nav>
             <a href="#portfolio">Portfolio</a>
             <a href="#about">About Me</a>
+            <a href="#projects">Projects</a>
         </nav>
     </header>
 
     <main>
 
-        <div class="hero">
+        <div class="hero card">
             <div class="eyebrow">A Creative Portfolio</div>
-            <h1>CREATIVE PORTFOLIO.</h1>
+            <h1>CREATIVE PORTFOLIO:</h1>
             <div class="divider"></div>
         </div>
 
-        <section id="portfolio">
+        <section id="portfolio" class="card">
 
-            <h2>About the Creative Portfolio.</h2>
+            <h2>About the Creative Portfolio:</h2>
 
             <div class="content">
 
@@ -57,7 +59,7 @@
 
         </section>
 
-        <section id="about">
+        <section id="about" class="card">
 
             <img
                 src="https://github.com/mallexshipanga.png?size=240"
@@ -65,7 +67,7 @@
                 class="profile-picture"
             >
 
-            <h2>Meet the Creative.</h2>
+            <h2>Meet the Creative:</h2>
 
             <div class="content">
 
@@ -95,7 +97,78 @@
 
         </section>
 
+        <section id="projects" class="card">
+
+            <h2>The Creative Projects:</h2>
+
+            <div id="project-list" class="project-list">
+                <p>Loading projects...</p>
+            </div>
+
+        </section>
+
     </main>
+
+    <script>
+        async function loadProjects() {
+            const projectList = document.getElementById("project-list");
+
+            try {
+                const response = await fetch("projects.json");
+
+                if (!response.ok) {
+                    throw new Error("Unable to load projects.");
+                }
+
+                const projects = await response.json();
+
+                projects.sort((a, b) =>
+                    a.title.localeCompare(b.title, undefined, {
+                        sensitivity: "base"
+                    })
+                );
+
+                projectList.innerHTML = "";
+
+                if (projects.length === 0) {
+                    projectList.textContent = "Creative projects will be added here.";
+                    return;
+                }
+
+                projects.forEach(project => {
+                    const article = document.createElement("article");
+                    article.className = "project-item";
+
+                    const title = document.createElement("h3");
+                    title.textContent = project.title;
+
+                    article.appendChild(title);
+
+                    if (project.description) {
+                        const description = document.createElement("p");
+                        description.textContent = project.description;
+                        article.appendChild(description);
+                    }
+
+                    if (project.url) {
+                        const link = document.createElement("a");
+                        link.href = project.url;
+                        link.textContent = "View Project";
+                        link.target = "_blank";
+                        link.rel = "noopener noreferrer";
+                        article.appendChild(link);
+                    }
+
+                    projectList.appendChild(article);
+                });
+
+            } catch (error) {
+                projectList.textContent = "Projects could not be loaded.";
+            }
+        }
+
+        loadProjects();
+    </script>
 
 </body>
 </html>
