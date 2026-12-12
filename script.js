@@ -420,16 +420,6 @@ async function loadProjects() {
 
         projectsLoaded = true;
 
-} catch (error) {
-    console.error("Project loading error:", error);
-
-    const errorMessage = document.createElement("p");
-    errorMessage.textContent = "Some projects could not be loaded.";
-    projectList.appendChild(errorMessage);
-    } finally {
-        projectsLoading = false;
-    }
-}
 
 function startPortfolio() {
     initialiseExperience();
