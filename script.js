@@ -1,3 +1,5 @@
+let projectsLoading = false;
+let projectsLoaded = false;
 
 function initialiseExperience() {
     if (window.experienceInitialised) return;
@@ -67,169 +69,41 @@ function initialiseExperience() {
         animateCursor();
 
         document.addEventListener("mouseover", event => {
-            if (event.target.closest("a, button, .project-item")) {
-                cursor.classList.add("active");
-            } else {
-                cursor.classList.remove("active");
-            }
-        });
-    }
-
-    if (!reducedMotion) {
-        const particleCanvas = document.createElement("canvas");
-        particleCanvas.id = "particle-background";
-        document.body.prepend(particleCanvas);
-
-        const context = particleCanvas.getContext("2d");
-        const particles = [];
-
-        let width = window.innerWidth;
-        let height = window.innerHeight;
-
-        const particleCount = Math.min(
-            65,
-            Math.floor((width * height) / 18000)
-        );
-
-        let pointerX = -1000;
-        let pointerY = -1000;
-
-        function resizeParticles() {
-            width = window.innerWidth;
-            height = window.innerHeight;
-
-            const pixelRatio = Math.min(
-                window.devicePixelRatio || 1,
-                2
+            cursor.classList.toggle(
+                "active",
+                Boolean(event.target.closest("a, button, .project-item"))
             );
-
-            particleCanvas.width = width * pixelRatio;
-            particleCanvas.height = height * pixelRatio;
-
-            particleCanvas.style.width = width + "px";
-            particleCanvas.style.height = height + "px";
-
-            context.setTransform(
-                pixelRatio,
-                0,
-                0,
-                pixelRatio,
-                0,
-                0
-            );
-        }
-
-        resizeParticles();
-
-        window.addEventListener("resize", resizeParticles);
-
-        window.addEventListener("mousemove", event => {
-            pointerX = event.clientX;
-            pointerY = event.clientY;
         });
-
-        for (let i = 0; i < particleCount; i++) {
-            particles.push({
-                x: Math.random() * width,
-                y: Math.random() * height,
-                vx: (Math.random() - 0.5) * 0.5,
-                vy: (Math.random() - 0.5) * 0.5,
-                radius: Math.random() * 1.8 + 0.5
-            });
-        }
-
-        function animateParticles() {
-            context.clearRect(0, 0, width, height);
-
-            for (let i = 0; i < particles.length; i++) {
-                const particle = particles[i];
-
-                particle.x += particle.vx;
-                particle.y += particle.vy;
-
-                if (particle.x < 0 || particle.x > width) {
-                    particle.vx *= -1;
-                }
-
-                if (particle.y < 0 || particle.y > height) {
-                    particle.vy *= -1;
-                }
-
-                const dx = pointerX - particle.x;
-                const dy = pointerY - particle.y;
-                const distance = Math.sqrt(dx * dx + dy * dy);
-
-                if (distance < 120 && distance > 0) {
-                    particle.x -= dx / distance * 0.5;
-                    particle.y -= dy / distance * 0.5;
-                }
-
-                context.beginPath();
-                context.arc(
-                    particle.x,
-                    particle.y,
-                    particle.radius,
-                    0,
-                    Math.PI * 2
-                );
-
-                context.fillStyle = "rgba(0, 0, 0, 0.35)";
-                context.fill();
-
-                for (let j = i + 1; j < particles.length; j++) {
-                    const other = particles[j];
-
-                    const lineX = particle.x - other.x;
-                    const lineY = particle.y - other.y;
-                    const lineDistance = Math.sqrt(
-                        lineX * lineX + lineY * lineY
-                    );
-
-                    if (lineDistance < 110) {
-                        context.beginPath();
-                        context.moveTo(particle.x, particle.y);
-                        context.lineTo(other.x, other.y);
-
-                        context.strokeStyle =
-                            `rgba(0, 0, 0, ${0.12 * (1 - lineDistance / 110)})`;
-
-                        context.lineWidth = 0.6;
-                        context.stroke();
-                    }
-                }
-            }
-
-            requestAnimationFrame(animateParticles);
-        }
-
-        animateParticles();
     }
 
     const revealElements = document.querySelectorAll(
-        ".card, .project-item, .profile-picture, section h2"
+        ".card, .profile-picture, section h2"
     );
 
     revealElements.forEach(element => {
-        if (element.closest("#projects")) return;
         element.classList.add("reveal");
     });
 
-    const revealObserver = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add("visible");
-                revealObserver.unobserve(entry.target);
-            }
+    if (reducedMotion) {
+        revealElements.forEach(element => {
+            element.classList.add("visible");
         });
-    }, {
-        threshold: 0.12
-    });
+    } else {
+        const revealObserver = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.12
+        });
 
-    revealElements.forEach(element => {
-        if (!element.closest("#projects")) {
+        revealElements.forEach(element => {
             revealObserver.observe(element);
-        }
-    });
+        });
+    }
 
     const heroHeading = document.querySelector(".hero h1");
 
@@ -241,13 +115,29 @@ function initialiseExperience() {
             const y = (event.clientY - rect.top) / rect.height - 0.5;
 
             heroHeading.style.transform =
-                `perspective(700px) rotateX(${-y * 8}deg) rotateY(${x * 8}deg)`;
+                `perspective(700px) rotateX(${-y * 6}deg) rotateY(${x * 6}deg)`;
         });
 
         heroHeading.addEventListener("mouseleave", () => {
             heroHeading.style.transform = "";
         });
     }
+
+    document.addEventListener("click", event => {
+        const card = event.target.closest(".project-item");
+
+        if (!card || reducedMotion) return;
+
+        if (card.classList.contains("bounce")) return;
+
+        card.classList.add("bounce");
+
+        card.addEventListener("animationend", () => {
+            card.classList.remove("bounce");
+        }, {
+            once: true
+        });
+    });
 
     if (finePointer && !reducedMotion) {
         document.addEventListener("mousemove", event => {
@@ -269,31 +159,25 @@ function initialiseExperience() {
 
             card.style.setProperty(
                 "--rotate-y",
-                `${(x - 0.5) * 12}deg`
+                `${(x - 0.5) * 5}deg`
             );
 
             card.style.setProperty(
                 "--rotate-x",
-                `${(0.5 - y) * 12}deg`
+                `${(0.5 - y) * 5}deg`
             );
-        });
-
-        document.addEventListener("mouseout", event => {
-            const card = event.target.closest(".project-item");
-
-            if (card && !card.contains(event.relatedTarget)) {
-                card.style.setProperty("--rotate-x", "0deg");
-                card.style.setProperty("--rotate-y", "0deg");
-            }
         });
     }
 }
 
 async function loadProjects() {
+    if (projectsLoading || projectsLoaded) return;
+
     const projectList = document.getElementById("project-list");
 
     if (!projectList) return;
 
+    projectsLoading = true;
     projectList.innerHTML = "";
 
     try {
@@ -311,9 +195,15 @@ async function loadProjects() {
             })
         );
 
+        const addedProjects = new Set();
+
         for (const project of projects) {
+            if (addedProjects.has(project.title)) continue;
+
+            addedProjects.add(project.title);
+
             const article = document.createElement("article");
-            article.className = "project-item reveal";
+            article.className = "project-item";
 
             const title = document.createElement("h3");
             title.textContent = project.title;
@@ -425,7 +315,6 @@ async function loadProjects() {
                     }).promise;
 
                     currentPage = page;
-
                     canvas.style.display = "block";
 
                 } catch (error) {
@@ -475,19 +364,6 @@ async function loadProjects() {
 
                 await renderPage(1);
 
-                const revealObserver = new IntersectionObserver(entries => {
-                    entries.forEach(entry => {
-                        if (entry.isIntersecting) {
-                            entry.target.classList.add("visible");
-                            revealObserver.unobserve(entry.target);
-                        }
-                    });
-                }, {
-                    threshold: 0.08
-                });
-
-                revealObserver.observe(article);
-
             } catch (error) {
                 canvas.style.display = "none";
                 previous.disabled = true;
@@ -501,11 +377,16 @@ async function loadProjects() {
             }
         }
 
+        projectsLoaded = true;
+
     } catch (error) {
         projectList.textContent =
             "Projects could not be loaded.";
 
         console.error(error);
+
+    } finally {
+        projectsLoading = false;
     }
 }
 
@@ -515,8 +396,9 @@ function startPortfolio() {
 }
 
 if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", startPortfolio);
+    document.addEventListener("DOMContentLoaded", startPortfolio, {
+        once: true
+    });
 } else {
     startPortfolio();
 }
-
