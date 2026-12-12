@@ -402,6 +402,23 @@ async function loadProjects() {
                 }
             });
 
+            let touchStartX = 0;
+
+            canvas.addEventListener("touchstart", e => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+
+            canvas.addEventListener("touchend", e => {
+                const diff = touchStartX - e.changedTouches[0].screenX;
+                if (Math.abs(diff) > 40 && !rendering) {
+                    if (diff > 0 && pdf && currentPage < pdf.numPages) {
+                        renderPage(currentPage + 1);
+                    } else if (diff < 0 && currentPage > 1) {
+                        renderPage(currentPage - 1);
+                    }
+                }
+            }, { passive: true });
+            
             const pdfTask = (async () => {
                 try {
                     pdf = await pdfjsLib.getDocument({
