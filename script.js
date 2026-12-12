@@ -1,37 +1,3 @@
-            </p>
-
-                <p>
-                    I have an academic background in Media Studies
-                    and professional experience across broadcast media,
-                    digital media, and retail sales. So, I'm all about 
-                    creative communication and multimedia production.
-                </p>
-
-            </div>
-
-        </section>
-
-        <section id="projects" class="card">
-
-            <h2>CREATIVE PROJECTS:</h2>
-
-            <div id="project-list" class="project-list">
-                <p>Loading projects...</p>
-            </div>
-
-        </section>
-
-    </main>
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-    <script src="script.js"></script>
-
-</body>
-</html>
-
-js:
-
-
 let projectsLoading = false;
 let projectsLoaded = false;
 
