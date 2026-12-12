@@ -433,14 +433,10 @@ async function loadProjects() {
 
         projectsLoaded = true;
 
-    } catch (error) {
-        console.error("Project loading error:", error);
+} catch (error) {
+    console.error("Project loading error:", error);
 
-        const errorMessage = document.createElement("p");
-        errorMessage.textContent = "Projects could not be loaded.";
-        projectList.appendChild(errorMessage);
-
-    } finally {
+} finally {
         projectsLoading = false;
     }
 }
