@@ -369,6 +369,17 @@ section h2:hover {
     margin-top: 15px;
 }
 
+.project-video {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 650px;
+    object-fit: contain;
+    background: #000;
+    border-radius: 8px;
+    margin-top: 15px;
+}
+
 .slide-controls {
     display: flex;
     justify-content: center;
