@@ -278,5 +278,69 @@ section h2 {
     .project-viewer {
         height: 300px;
     }
+    
+    .project-viewer {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+    border: 1px solid #000000;
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+.project-canvas {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+.slide-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    width: 100%;
+    padding: 18px;
+    border-top: 1px solid #000000;
+}
+
+.slide-button {
+    width: 42px;
+    height: 42px;
+    border: 1px solid #000000;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #000000;
+    font-size: 22px;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.slide-button:hover:not(:disabled) {
+    background: #000000;
+    color: #ffffff;
+}
+
+.slide-button:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.page-number {
+    font-size: 14px;
+    font-weight: 600;
+    min-width: 65px;
+    text-align: center;
+}
+
+@media (max-width: 700px) {
+    .slide-controls {
+        gap: 25px;
+        padding: 15px;
+    }
+}
+
 }
 
