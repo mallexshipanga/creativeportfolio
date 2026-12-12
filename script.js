@@ -70,6 +70,8 @@ function initialiseExperience() {
         animateCursor();
 
         document.addEventListener("mouseover", event => {
+            if (!(event.target instanceof Element)) return;
+
             cursor.classList.toggle(
                 "active",
                 Boolean(event.target.closest("a, button, .project-item"))
@@ -125,6 +127,8 @@ function initialiseExperience() {
     }
 
     document.addEventListener("click", event => {
+        if (!(event.target instanceof Element)) return;
+
         const card = event.target.closest(".project-item");
 
         if (!card || reducedMotion) return;
@@ -141,6 +145,8 @@ function initialiseExperience() {
 
     if (finePointer && !reducedMotion) {
         document.addEventListener("mousemove", event => {
+            if (!(event.target instanceof Element)) return;
+
             const card = event.target.closest(".project-item");
 
             document.querySelectorAll(".project-item").forEach(item => {
@@ -196,6 +202,29 @@ async function loadProjects() {
         );
 
         const addedProjects = new Set();
+        const pdfTasks = [];
+
+        if (window.pdfjsLib) {
+            pdfjsLib.GlobalWorkerOptions.workerSrc =
+                "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+        }
+
+        const reducedMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches;
+
+        const revealObserver = reducedMotion
+            ? null
+            : new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("visible");
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.12
+            });
 
         for (const project of projects) {
             if (addedProjects.has(project.title)) continue;
@@ -203,7 +232,7 @@ async function loadProjects() {
             addedProjects.add(project.title);
 
             const article = document.createElement("article");
-            article.className = "project-item";
+            article.className = "project-item reveal";
 
             const title = document.createElement("h3");
             title.textContent = project.title;
@@ -215,10 +244,15 @@ async function loadProjects() {
                 article.appendChild(description);
             }
 
-            if (!project.url) {
-                projectList.appendChild(article);
-                continue;
+            projectList.appendChild(article);
+
+            if (revealObserver) {
+                revealObserver.observe(article);
+            } else {
+                article.classList.add("visible");
             }
+
+            if (!project.url) continue;
 
             if (project.type === "youtube") {
                 const video = document.createElement("iframe");
@@ -231,8 +265,6 @@ async function loadProjects() {
                 video.className = "youtube-video";
 
                 article.appendChild(video);
-                projectList.appendChild(article);
-
                 continue;
             }
 
@@ -259,9 +291,13 @@ async function loadProjects() {
 
             controls.append(previous, next);
             viewer.append(canvas, controls);
-
             article.appendChild(viewer);
-            projectList.appendChild(article);
+
+            if (!window.pdfjsLib) {
+                canvas.style.display = "none";
+                article.append("PDF viewer library unavailable.");
+                continue;
+            }
 
             let pdf = null;
             let currentPage = 1;
@@ -301,7 +337,7 @@ async function loadProjects() {
 
                     const pixelRatio = Math.min(
                         window.devicePixelRatio || 1,
-                        2
+                        1.5
                     );
 
                     const context = canvas.getContext("2d");
@@ -369,57 +405,45 @@ async function loadProjects() {
                 }
             });
 
-            if (!window.pdfjsLib) {
-                article.textContent =
-                    project.title + " — PDF viewer library unavailable.";
-                continue;
-            }
+            const pdfTask = (async () => {
+                try {
+                    pdf = await pdfjsLib.getDocument({
+                        url: project.url
+                    }).promise;
 
-            try {
-                pdf = await pdfjsLib.getDocument({
-                    url: project.url
-                }).promise;
+                    await renderPage(1);
 
-                await renderPage(1);
+                } catch (error) {
+                    canvas.style.display = "none";
+                    previous.disabled = true;
+                    next.disabled = true;
 
-            } catch (error) {
-                canvas.style.display = "none";
-                previous.disabled = true;
-                next.disabled = true;
+                    console.error(
+                        "Unable to load PDF:",
+                        project.title,
+                        error
+                    );
+                }
+            })();
 
-                console.error(
-                    "Unable to load PDF:",
-                    project.title,
-                    error
-                );
-            }
+            pdfTasks.push(pdfTask);
         }
 
-        const projectCards = projectList.querySelectorAll(".project-item");
-
-        projectCards.forEach(card => {
-            card.classList.add("reveal");
-
-            if (reducedMotion) {
-                card.classList.add("visible");
-            } else {
-                const observer = new IntersectionObserver(entries => {
-                    entries.forEach(entry => {
-                        if (entry.isIntersecting) {
-                            entry.target.classList.add("visible");
-                            observer.unobserve(entry.target);
-                        }
-                    });
-                }, {
-                    threshold: 0.12
-                });
-
-                observer.observe(card);
-            }
-        });
+        await Promise.all(pdfTasks);
 
         projectsLoaded = true;
 
+    } catch (error) {
+        console.error("Project loading error:", error);
+
+        const errorMessage = document.createElement("p");
+        errorMessage.textContent = "Projects could not be loaded.";
+        projectList.appendChild(errorMessage);
+
+    } finally {
+        projectsLoading = false;
+    }
+}
 
 function startPortfolio() {
     initialiseExperience();
@@ -433,3 +457,4 @@ if (document.readyState === "loading") {
 } else {
     startPortfolio();
 }
+
