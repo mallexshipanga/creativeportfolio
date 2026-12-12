@@ -1,7 +1,7 @@
 :root {
-    --background: #ffffff;
+    --background: #f8f7f4;
     --text: #222222;
-    --line: #dddddd;
+    --line: #000000;
     --accent: #222222;
 }
 
@@ -20,7 +20,7 @@ body {
     background: var(--background);
     color: var(--text);
     line-height: 1.7;
-    padding: 0 8%;
+    padding: 0 5%;
     text-align: justify;
     text-justify: inter-word;
 }
@@ -68,29 +68,25 @@ main {
 }
 
 .card {
-    padding: 35px;
-    margin: 35px 0;
-    border: 1px solid var(--line);
-    border-radius: 20px;
-    background: white;
-    box-shadow:
-        0 5px 10px rgba(0, 0, 0, 0.05),
-        0 12px 25px rgba(0, 0, 0, 0.08),
-        0 25px 45px rgba(0, 0, 0, 0.06);
+    width: 100%;
+    padding: 60px;
+    margin: 45px auto;
+    border: 1px solid #000000;
+    border-radius: 28px;
+    background: #ffffff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .card:hover {
-    transform: translateY(-5px);
-    box-shadow:
-        0 10px 20px rgba(0, 0, 0, 0.08),
-        0 20px 35px rgba(0, 0, 0, 0.12),
-        0 35px 55px rgba(0, 0, 0, 0.08);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
 }
 
 .hero {
-    padding: 55px 35px;
-    margin-top: 35px;
+    padding: 100px 60px;
+    margin-top: 55px;
+    min-height: 400px;
 }
 
 .eyebrow {
@@ -102,8 +98,8 @@ main {
 }
 
 .hero h1 {
-    font-size: clamp(28px, 5vw, 46px);
-    line-height: 1.2;
+    font-size: clamp(42px, 8vw, 64px);
+    line-height: 1.15;
     letter-spacing: 1px;
     text-align: left;
 }
@@ -116,9 +112,9 @@ main {
 }
 
 section h2 {
-    font-size: 20px;
+    font-size: clamp(30px, 6vw, 42px);
     letter-spacing: 1px;
-    margin-bottom: 25px;
+    margin-bottom: 35px;
     text-align: left;
 }
 
@@ -146,7 +142,7 @@ section h2 {
     border-radius: 16px !important;
     display: block;
     margin: 0 auto 30px;
-    border: 1px solid var(--line);
+    border: 1px solid #000000;
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
 }
 
@@ -169,24 +165,18 @@ section h2 {
     align-items: center;
     width: 100%;
     max-width: 750px;
-    padding: 30px;
-    border: 1px solid var(--line);
-    border-radius: 20px;
-    background: white;
-    box-shadow:
-        0 5px 10px rgba(0, 0, 0, 0.05),
-        0 12px 25px rgba(0, 0, 0, 0.08),
-        0 25px 45px rgba(0, 0, 0, 0.06);
+    padding: 35px;
+    border: 1px solid #000000;
+    border-radius: 28px;
+    background: #ffffff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
     text-align: center;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .project-item:hover {
-    transform: translateY(-8px);
-    box-shadow:
-        0 10px 20px rgba(0, 0, 0, 0.08),
-        0 20px 35px rgba(0, 0, 0, 0.12),
-        0 35px 55px rgba(0, 0, 0, 0.08);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
 }
 
 .project-item h3 {
@@ -206,7 +196,7 @@ section h2 {
     display: block;
     width: 100%;
     height: 500px;
-    border: 1px solid var(--line);
+    border: 1px solid #000000;
     border-radius: 12px;
     background: white;
 }
@@ -234,16 +224,29 @@ section h2 {
     }
 
     .card {
-        padding: 25px;
-        margin: 25px 0;
+        padding: 35px 30px;
+        margin: 30px auto;
+        border-radius: 22px;
     }
 
     .hero {
-        padding: 45px 25px;
+        padding: 55px 30px 75px;
+        margin-top: 30px;
+        min-height: 400px;
+    }
+
+    .hero h1 {
+        font-size: clamp(42px, 13vw, 56px);
+    }
+
+    section h2 {
+        font-size: clamp(30px, 10vw, 38px);
+        margin-bottom: 30px;
     }
 
     .project-item {
-        padding: 20px;
+        padding: 25px 20px;
+        border-radius: 22px;
     }
 
     .project-viewer {
@@ -257,7 +260,15 @@ section h2 {
     }
 
     .card {
-        padding: 20px;
+        padding: 30px 25px;
+    }
+
+    .hero {
+        padding: 50px 25px 65px;
+    }
+
+    .hero h1 {
+        font-size: 42px;
     }
 
     .project-item {
@@ -268,5 +279,4 @@ section h2 {
         height: 300px;
     }
 }
-
 
