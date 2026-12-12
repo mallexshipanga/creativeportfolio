@@ -1,170 +1,175 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="THE MALLEX EDIT - Creative portfolio of Mallex Shipanga.">
-    <title>THE MALLEX EDIT</title>
+    <meta name="description" content="Creative Portfolio – Mallex Shipanga. A multidisciplinary portfolio showcasing work across broadcast media, digital media, journalism, and multimedia.">
+    <title>CREATIVE PORTFOLIO – MALLEX SHIPANGA</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
     <header>
         <div class="logo">THE MALLEX EDIT</div>
 
         <nav>
-            <a href="#portfolio">HOME</a>
-            <a href="#about">ABOUT</a>
-            <a href="#projects">PROJECTS</a>
+            <a href="#portfolio">THE PORTFOLIO</a>
+            <a href="#about">THE CREATIVE</a>
+            <a href="#projects">THE PROJECTS</a>
         </nav>
     </header>
 
     <main>
-        <section id="portfolio" class="hero">
+
+        <div class="hero card">
+            <div class="eyebrow">A Creative Portfolio</div>
             <h1>THE MALLEX EDIT:</h1>
-            <p>
-                A creative space showcasing storytelling, photography,
-                journalism, and visual expression.
-            </p>
+            <div class="divider"></div>
+        </div>
+
+        <section id="portfolio" class="card">
+
+            <h2>ABOUT THE CREATIVE PORTFOLIO:</h2>
+
+            <div class="content">
+
+                <p>
+                    This is a multidisciplinary creative portfolio.
+                    It showcases some of my work across broadcast media,
+                    digital media, and multimedia.
+                </p>
+
+                <p>
+                    It brings together a collection of both personal
+                    and professional creative projects that reflect
+                    my evolving approach to media.
+                </p>
+
+                <p>
+                    More than just a collection of finished work,
+                    this portfolio is a reflection of my creative
+                    journey, exploring the intersections between
+                    communication, culture, and creativity.
+                </p>
+
+            </div>
+
         </section>
 
-        <section id="about" class="about-section">
-            <h2>ABOUT THE PORTFOLIO</h2>
-            <p>
-                THE MALLEX EDIT is a collection of creative work exploring
-                storytelling, visual communication, and self-expression.
-                Through photography, journalism, and creative projects,
-                this portfolio documents ideas, perspectives, and experiences.
-            </p>
-        </section>
+        <section id="about" class="card">
 
-        <section class="creative-section">
             <img
                 src="https://github.com/mallexshipanga.png?size=240"
                 alt="Mallex Shipanga"
                 class="profile-picture"
             >
 
-            <h2>MEET THE CREATIVE</h2>
-            <p>
-                Mallex Shipanga is a creative storyteller interested in
-                journalism, photography, media, and visual communication.
-                This portfolio brings together selected work and creative
-                explorations.
-            </p>
-        </section>
+            <h2>MEET THE CREATIVE:</h2>
 
-        <section id="projects" class="projects-section">
-            <h2>CREATIVE PROJECTS</h2>
-            <p class="projects-intro">
-                Explore a selection of creative projects and published work.
-            </p>
+            <div class="content">
 
-            <div id="project-list" class="project-list"></div>
+                <p>
+                    Hi, I'm <span class="highlight">Mallex Shipanga!</span>
+                    I'm a creative at heart with a lifelong passion
+                    for both communications and media.
+                </p>
 
-            <div class="project-navigation">
-                <button id="prev-project" aria-label="Previous project">
-                    &lt;
-                </button>
+                <p>
+                    With an academic background in Media Studies and
+                    professional experience across broadcast media,
+                    digital media, and retail sales, I'm a sucker for
+                    creative communication, news writing, and
+                    multimedia production.
+                </p>
 
-                <span id="project-page-number">1 / 3</span>
+                <p>
+                    I have creative interests across a variety of
+                    disciplines, from graphic design to photography
+                    to writing, and more. I enjoy experimenting with
+                    different creative mediums and finding new ways
+                    to tell stories.
+                </p>
 
-                <button id="next-project" aria-label="Next project">
-                    &gt;
-                </button>
             </div>
+
         </section>
+
+        <section id="projects" class="card">
+
+            <h2>CREATIVE PROJECTS:</h2>
+
+            <div id="project-list" class="project-list">
+                <p>Loading projects...</p>
+            </div>
+
+        </section>
+
     </main>
 
-    <footer>
-        <p>© 2026 THE MALLEX EDIT. ALL RIGHTS RESERVED.</p>
-    </footer>
-
     <script>
-        let currentProject = 0;
-        let projects = [];
+        async function loadProjects() {
+            const projectList = document.getElementById("project-list");
 
-        const projectList = document.getElementById("project-list");
-        const pageNumber = document.getElementById("project-page-number");
-        const previousButton = document.getElementById("prev-project");
-        const nextButton = document.getElementById("next-project");
+            try {
+                const response = await fetch("projects.json");
 
-        function displayProject(index) {
-            const cards = document.querySelectorAll(".project-card");
-
-            cards.forEach((card, i) => {
-                card.classList.toggle("active", i === index);
-            });
-
-            pageNumber.textContent = `${index + 1} / ${projects.length}`;
-        }
-
-        fetch("projects.json")
-            .then(response => {
                 if (!response.ok) {
-                    throw new Error("Could not load projects.json");
+                    throw new Error("Unable to load projects.");
                 }
-                return response.json();
-            })
-            .then(data => {
-                projects = data.sort((a, b) =>
-                    a.title.localeCompare(b.title)
+
+                const projects = await response.json();
+
+                projects.sort((a, b) =>
+                    a.title.localeCompare(b.title, undefined, {
+                        sensitivity: "base"
+                    })
                 );
 
+                projectList.innerHTML = "";
+
+                if (projects.length === 0) {
+                    projectList.textContent = "Creative projects will be added here.";
+                    return;
+                }
+
                 projects.forEach(project => {
-                    const card = document.createElement("article");
-                    card.className = "project-card";
+                    const article = document.createElement("article");
+                    article.className = "project-item";
 
                     const title = document.createElement("h3");
                     title.textContent = project.title;
 
-                    const description = document.createElement("p");
-                    description.textContent = project.description;
+                    article.appendChild(title);
 
-                    const viewer = document.createElement("iframe");
-                    viewer.className = "project-viewer";
-                    viewer.src = project.url;
-                    viewer.title = project.title + " PDF preview";
-                    viewer.loading = "lazy";
+                    if (project.description) {
+                        const description = document.createElement("p");
+                        description.textContent = project.description;
+                        article.appendChild(description);
+                    }
 
-                    card.appendChild(title);
-                    card.appendChild(description);
-                    card.appendChild(viewer);
+                    if (project.url) {
+                        const viewer = document.createElement("iframe");
+                        viewer.className = "project-viewer";
+                        viewer.src = project.url;
+                        viewer.title = project.title + " PDF preview";
+                        viewer.loading = "lazy";
 
-                    projectList.appendChild(card);
+                        article.appendChild(viewer);
+                    }
+
+                    projectList.appendChild(article);
                 });
 
-                if (projects.length > 0) {
-                    currentProject = 0;
-                    displayProject(currentProject);
-                } else {
-                    projectList.textContent = "No projects available.";
-                    pageNumber.textContent = "0 / 0";
-                }
-            })
-            .catch(error => {
+            } catch (error) {
                 projectList.textContent = "Projects could not be loaded.";
-                pageNumber.textContent = "0 / 0";
-                console.error(error);
-            });
+            }
+        }
 
-        previousButton.addEventListener("click", () => {
-            if (projects.length === 0) return;
-
-            currentProject =
-                (currentProject - 1 + projects.length) % projects.length;
-
-            displayProject(currentProject);
-        });
-
-        nextButton.addEventListener("click", () => {
-            if (projects.length === 0) return;
-
-            currentProject = (currentProject + 1) % projects.length;
-
-            displayProject(currentProject);
-        });
+        loadProjects();
     </script>
 
 </body>
 </html>
+
