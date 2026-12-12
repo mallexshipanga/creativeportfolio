@@ -1,3 +1,12 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@100..900&display=swap');
+
+:root {
+    --black: #080808;
+    --white: #ffffff;
+    --grey: #a0a0a0;
+    --border: rgba(0, 0, 0, 0.18);
+    --transition: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
 
 * {
     box-sizing: border-box;
@@ -8,24 +17,88 @@
 
 html {
     scroll-behavior: smooth;
+    scrollbar-color: #111 #fff;
 }
 
 body {
     width: 100%;
     padding: 0 5%;
-    background: #ffffff;
-    color: #222222;
+    background: var(--white);
+    color: var(--black);
     line-height: 1.7;
+    overflow-x: hidden;
+    cursor: none;
+}
+
+a, button {
+    cursor: none;
+}
+
+#particle-background {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    pointer-events: none;
+}
+
+.cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 12px;
+    height: 12px;
+    border: 1px solid #000;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition:
+        width 0.3s ease,
+        height 0.3s ease,
+        background 0.3s ease;
+}
+
+.cursor-follower {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgba(0, 0, 0, 0.25);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+}
+
+.cursor.active {
+    width: 48px;
+    height: 48px;
+    background: rgba(0, 0, 0, 0.08);
+}
+
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 3px;
+    background: var(--black);
+    z-index: 10000;
 }
 
 header {
+    position: relative;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     gap: 12px;
     padding: 18px 0;
-    border-bottom: 1px solid #000000;
+    border-bottom: 1px solid var(--black);
+    z-index: 10;
 }
 
 .logo {
@@ -34,6 +107,11 @@ header {
     letter-spacing: 2px;
     white-space: nowrap;
     text-align: center;
+    transition: letter-spacing 0.4s var(--transition);
+}
+
+.logo:hover {
+    letter-spacing: 5px;
 }
 
 nav {
@@ -45,37 +123,58 @@ nav {
 }
 
 nav a {
-    color: #222222;
+    position: relative;
+    color: var(--black);
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 1px;
     text-decoration: none;
-    transition: opacity 0.2s ease;
+    transition: opacity 0.3s ease;
 }
 
-nav a:hover {
-    opacity: 0.5;
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 100%;
+    height: 1px;
+    background: var(--black);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s var(--transition);
+}
+
+nav a:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
 }
 
 main {
+    position: relative;
     width: 100%;
     max-width: 1100px;
     margin: 0 auto;
 }
 
 .card {
+    position: relative;
     width: 100%;
     max-width: 900px;
     margin: 35px auto;
     padding: 55px;
-    border: 1px solid #000000;
+    border: 1px solid var(--black);
     border-radius: 28px;
-    background: #ffffff;
+    background: rgba(255, 255, 255, 0.92);
     box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
     text-align: center;
+    transition:
+        transform 0.7s var(--transition),
+        box-shadow 0.7s var(--transition);
 }
 
 .hero {
+    position: relative;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -83,6 +182,7 @@ main {
     min-height: auto;
     padding: 45px 30px;
     text-align: center;
+    overflow: hidden;
 }
 
 .eyebrow {
@@ -92,6 +192,7 @@ main {
     letter-spacing: 2px;
     text-transform: uppercase;
     text-align: center;
+    animation: fadeUp 1s both;
 }
 
 .hero h1 {
@@ -102,13 +203,24 @@ main {
     line-height: 1.05;
     letter-spacing: -3px;
     text-align: center;
+    animation: heroReveal 1.2s var(--transition) both;
+}
+
+.hero h1 span {
+    display: inline-block;
+    transition: transform 0.4s var(--transition);
+}
+
+.hero h1:hover span {
+    transform: translateY(-8px);
 }
 
 .divider {
     width: 65px;
     height: 2px;
     margin: 25px auto 0;
-    background: #222222;
+    background: var(--black);
+    animation: dividerReveal 1.2s 0.3s both;
 }
 
 section h2 {
@@ -118,6 +230,11 @@ section h2 {
     line-height: 1.2;
     letter-spacing: 1px;
     text-align: center;
+    transition: letter-spacing 0.5s ease;
+}
+
+section h2:hover {
+    letter-spacing: 3px;
 }
 
 .content {
@@ -146,9 +263,19 @@ section h2 {
     width: 150px;
     height: 150px;
     margin: 0 auto 30px;
-    border: 1px solid #000000;
+    border: 1px solid var(--black);
     border-radius: 18px;
     object-fit: cover;
+    transition:
+        transform 0.6s var(--transition),
+        border-radius 0.6s ease,
+        box-shadow 0.6s ease;
+}
+
+.profile-picture:hover {
+    transform: scale(1.12) rotate(-4deg);
+    border-radius: 35%;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
 }
 
 #projects.card {
@@ -167,9 +294,18 @@ section h2 {
     max-width: 750px;
     margin: 0 auto 35px;
     padding: 25px 20px;
-    border: 1px solid #000000;
+    border: 1px solid var(--black);
     border-radius: 20px;
     text-align: center;
+    background: #fff;
+    transition:
+        transform 0.5s var(--transition),
+        box-shadow 0.5s ease;
+}
+
+#projects > h2:hover {
+    transform: scale(1.03);
+    box-shadow: 10px 10px 0 var(--black);
 }
 
 .project-list {
@@ -179,20 +315,57 @@ section h2 {
     gap: 30px;
     width: 100%;
     margin-top: 0;
+    perspective: 1200px;
 }
 
 .project-item {
+    --rotate-x: 0deg;
+    --rotate-y: 0deg;
+
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
     width: 100%;
     max-width: 750px;
     padding: 30px;
-    border: 1px solid #000000;
+    border: 1px solid var(--black);
     border-radius: 22px;
-    background: #ffffff;
-    box-shadow: none;
+    background: #fff;
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
     text-align: center;
+    transform-style: preserve-3d;
+    transform: perspective(1200px) rotateX(var(--rotate-x)) rotateY(var(--rotate-y));
+    transition:
+        transform 0.5s var(--transition),
+        box-shadow 0.5s ease,
+        border-radius 0.5s ease;
+}
+
+.project-item::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border: 1px solid transparent;
+    border-radius: inherit;
+    pointer-events: none;
+    transition: border-color 0.4s ease;
+}
+
+.project-item:hover {
+    transform:
+        perspective(1200px)
+        translateY(-18px)
+        scale(1.045)
+        rotateX(var(--rotate-x))
+        rotateY(var(--rotate-y));
+    box-shadow: 18px 25px 45px rgba(0, 0, 0, 0.16);
+    border-radius: 28px;
+    z-index: 5;
+}
+
+.project-item:hover::before {
+    border-color: #000;
 }
 
 .project-item h3 {
@@ -201,6 +374,14 @@ section h2 {
     font-weight: 800;
     letter-spacing: 1px;
     text-align: center;
+    transition:
+        transform 0.4s ease,
+        letter-spacing 0.4s ease;
+}
+
+.project-item:hover h3 {
+    transform: translateZ(25px);
+    letter-spacing: 3px;
 }
 
 .project-item p {
@@ -220,7 +401,8 @@ section h2 {
     overflow: hidden;
     border: none;
     border-radius: 0;
-    background: #ffffff;
+    background: #fff;
+    transform: translateZ(15px);
 }
 
 .project-canvas {
@@ -237,7 +419,7 @@ section h2 {
     gap: 30px;
     width: 100%;
     padding: 18px;
-    border-top: 1px solid #000000;
+    border-top: 1px solid var(--black);
 }
 
 .slide-button {
@@ -247,18 +429,22 @@ section h2 {
     width: 42px;
     height: 42px;
     padding: 0;
-    border: 1px solid #000000;
+    border: 1px solid var(--black);
     border-radius: 50%;
-    background: #ffffff;
-    color: #000000;
+    background: #fff;
+    color: #000;
     font-size: 22px;
-    cursor: pointer;
-    transition: background 0.2s ease, color 0.2s ease;
+    cursor: none;
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        transform 0.3s var(--transition);
 }
 
 .slide-button:hover:not(:disabled) {
-    background: #000000;
-    color: #ffffff;
+    background: #000;
+    color: #fff;
+    transform: scale(1.2);
 }
 
 .slide-button:disabled {
@@ -266,9 +452,86 @@ section h2 {
     cursor: not-allowed;
 }
 
+.reveal {
+    opacity: 0;
+    transform: translateY(65px);
+    transition:
+        opacity 0.9s var(--transition),
+        transform 0.9s var(--transition);
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.project-item.reveal.visible {
+    transform:
+        perspective(1200px)
+        translateY(0)
+        rotateX(var(--rotate-x))
+        rotateY(var(--rotate-y));
+}
+
+.project-item.reveal.visible:hover {
+    transform:
+        perspective(1200px)
+        translateY(-18px)
+        scale(1.045)
+        rotateX(var(--rotate-x))
+        rotateY(var(--rotate-y));
+}
+
+@keyframes heroReveal {
+    from {
+        opacity: 0;
+        transform: translateY(55px) scale(0.9);
+        letter-spacing: 10px;
+        filter: blur(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        letter-spacing: -3px;
+        filter: blur(0);
+    }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes dividerReveal {
+    from {
+        width: 0;
+        opacity: 0;
+    }
+    to {
+        width: 65px;
+        opacity: 1;
+    }
+}
+
 @media (max-width: 700px) {
     body {
         padding: 0 5%;
+        cursor: auto;
+    }
+
+    a, button {
+        cursor: pointer;
+    }
+
+    .cursor,
+    .cursor-follower {
+        display: none;
     }
 
     header {
@@ -341,6 +604,12 @@ section h2 {
     .project-item {
         padding: 25px 20px;
         border-radius: 20px;
+        transform: none;
+    }
+
+    .project-item:hover {
+        transform: translateY(-8px) scale(1.015);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
     }
 
     .project-item h3 {
@@ -359,10 +628,6 @@ section h2 {
 }
 
 @media (max-width: 400px) {
-    body {
-        padding: 0 5%;
-    }
-
     .logo {
         font-size: 18px;
     }
@@ -406,3 +671,18 @@ section h2 {
     }
 }
 
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
