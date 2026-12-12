@@ -1,14 +1,18 @@
+
 [
     {
         "title": "CAMPUS COUTURE",
-        "description": "A thematic photo essay exploring student fashion as a form of both nonverbal communication and self-expression."
+        "description": "A thematic photo essay exploring student fashion as a form of both nonverbal communication and self-expression.",
+        "url": "projects/CAMPUS COUTURE.pdf"
     },
     {
         "title": "ECHOES",
-        "description": "A student newspaper featuring news and features edited and written by Mallex Shipanga and fellow media students."
+        "description": "A student newspaper featuring news and features edited and written by Mallex Shipanga and fellow media students.",
+        "url": "projects/ECHOES.pdf"
     },
     {
         "title": "SUNFLOWER PHOTOSHOOT",
-        "description": "A creative photography project showcasing a sunflower-themed photoshoot for social media use, posted on instagram."
+        "description": "A creative photography project showcasing a sunflower-themed photoshoot for a fellow creative's social media.",
+        "url": "projects/SUNFLOWER PHOTOSHOOT.pdf"
     }
 ]
