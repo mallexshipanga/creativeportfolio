@@ -348,7 +348,7 @@ section h2:hover {
     margin: 0 auto 25px;
     font-size: 16px;
     line-height: 1.8;
-    text-align: justify;
+    text-align: left;
 }
 
 .project-viewer {
@@ -630,7 +630,15 @@ section h2:hover {
         transition-duration: 0.01ms !important;
     }
 
-    .reveal {
-        opacity: 1;
-    }
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
 }
