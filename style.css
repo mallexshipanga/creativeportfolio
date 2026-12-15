@@ -576,6 +576,23 @@ section h2:hover {
     }
 }
 
+
+.toolbox-content {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.toolbox-content h3 {
+    text-align: left;
+}
+
+.toolbox-content p,
+.toolbox-content li {
+    text-align: left;
+}
+
 @media (max-width: 400px) {
     .logo {
         font-size: 18px;
